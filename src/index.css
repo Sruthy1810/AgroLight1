@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Earth tones for agricultural theme */
+    --background: 40 20% 97%;
+    --foreground: 95 40% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 95 40% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 95 40% 15%;
+
+    /* Primary - Deep earth green */
+    --primary: 95 50% 28%;
+    --primary-foreground: 40 20% 98%;
+
+    /* Secondary - Warm amber/gold */
+    --secondary: 45 85% 55%;
+    --secondary-foreground: 95 50% 15%;
+
+    /* Muted - Soft natural tones */
+    --muted: 40 15% 92%;
+    --muted-foreground: 95 20% 45%;
+
+    /* Accent - Natural brown */
+    --accent: 30 40% 55%;
+    --accent-foreground: 40 20% 98%;
+
+    /* Destructive - Alert red */
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 40 20% 98%;
+
+    /* Status colors for sensors */
+    --status-good: 120 60% 45%;
+    --status-warning: 45 90% 55%;
+    --status-alert: 0 70% 55%;
+
+    /* Spectrum colors for lighting control */
+    --spectrum-blue: 210 100% 65%;
+    --spectrum-red: 0 100% 65%;
+    --spectrum-green: 120 100% 70%;
+    --spectrum-far-red: 300 100% 70%;
+    --spectrum-uv: 270 50% 75%;
+
+    --border: 95 20% 85%;
+    --input: 95 20% 90%;
+    --ring: 95 50% 28%;
+
+    --radius: 0.75rem;
+
+    /* Gradients - Sunrise theme */
+    --gradient-sunrise: linear-gradient(135deg, hsl(45 85% 55%) 0%, hsl(30 80% 60%) 50%, hsl(95 50% 40%) 100%);
+    --gradient-earth: linear-gradient(180deg, hsl(40 20% 97%) 0%, hsl(95 15% 95%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(40 15% 98%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px hsl(95 40% 15% / 0.05);
+    --shadow-md: 0 4px 12px hsl(95 40% 15% / 0.08);
+    --shadow-lg: 0 8px 24px hsl(95 40% 15% / 0.12);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 95 30% 12%;
+    --foreground: 40 20% 95%;
+
+    --card: 95 25% 15%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 95 25% 15%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 95 45% 45%;
+    --primary-foreground: 95 30% 10%;
+
+    --secondary: 45 75% 50%;
+    --secondary-foreground: 95 30% 10%;
+
+    --muted: 95 20% 22%;
+    --muted-foreground: 95 15% 65%;
+
+    --accent: 30 35% 45%;
+    --accent-foreground: 40 20% 98%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 40 20% 98%;
+
+    --border: 95 20% 25%;
+    --input: 95 20% 25%;
+    --ring: 95 45% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+}
+
+@layer utilities {
+  .gradient-sunrise {
+    background: var(--gradient-sunrise);
+  }
+
+  .gradient-earth {
+    background: var(--gradient-earth);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-smooth {
+    box-shadow: var(--shadow-md);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
